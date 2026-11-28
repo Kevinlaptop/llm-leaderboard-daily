@@ -1,6 +1,6 @@
 name: daily-leaderboard
 
-# 每日定时抓取 + 加权聚合，产出 Top 20 榜单并回存仓库
+# 每日定时抓取 + 加权聚合 + 渲染 Kindle 屏保，产出 Top 20 榜单并回存仓库
 on:
   schedule:
     # 每天 UTC 15:00（北京时间 23:00 / 东京 00:00）跑一次；cron 为 UTC 时区
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,8 +34,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Install CJK font (屏保中文标题需要)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+
       - name: Fetch and aggregate leaderboard
         run: python scripts/fetch_leaderboard.py
+
+      - name: Render Kindle covers
+        run: python scripts/render_covers.py
 
       - name: Upload snapshot artifact
         uses: actions/upload-artifact@v4
