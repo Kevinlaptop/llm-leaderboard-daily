@@ -1,0 +1,365 @@
+{
+  "generated_at": "2026-11-28T15:01:19+00:00",
+  "sources": [
+    {
+      "id": "aa",
+      "name": "Artificial Analysis Intelligence Index v5.0",
+      "url": "https://www.datalearner.com/leaderboards/external/aa-quality-index",
+      "weight": 0.8,
+      "snapshot_date": "2026-11-14",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "arena",
+      "name": "LMArena Chatbot Arena (Elo)",
+      "url": "https://nav.jiamingai.cn/llm-rank",
+      "weight": 0.2,
+      "snapshot_date": "2026-11-19",
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "ranking": [
+    {
+      "model": "Claude Fable 5.2 (max)",
+      "slug": "claude fable 5.2",
+      "vendor": "Anthropic",
+      "aa": {
+        "name": "Claude Fable 5.2 (max)",
+        "index": 65.0,
+        "norm": 100.0
+      },
+      "arena": null,
+      "composite": 100.0,
+      "coverage": "aa-only",
+      "rank": 1
+    },
+    {
+      "model": "Gemini 4 Carbon (high)",
+      "slug": "gemini 4 carbon",
+      "vendor": "Google DeepMind",
+      "aa": {
+        "name": "Gemini 4 Carbon (high)",
+        "index": 60.0,
+        "norm": 92.06
+      },
+      "arena": {
+        "name": "Gemini 4 Carbon (High)",
+        "elo": 1527,
+        "norm": 100.0
+      },
+      "composite": 93.65,
+      "coverage": "full",
+      "rank": 2
+    },
+    {
+      "model": "Claude Opus 5.5 (max)",
+      "slug": "claude opus 5.5",
+      "vendor": "Anthropic",
+      "aa": {
+        "name": "Claude Opus 5.5 (max)",
+        "index": 59.0,
+        "norm": 90.48
+      },
+      "arena": {
+        "name": "Claude Opus 5.5 (High)",
+        "elo": 1506,
+        "norm": 85.81
+      },
+      "composite": 89.55,
+      "coverage": "full",
+      "rank": 3
+    },
+    {
+      "model": "GPT-6 Astra (max)",
+      "slug": "gpt-6 astra",
+      "vendor": "OpenAI",
+      "aa": {
+        "name": "GPT-6 Astra (max)",
+        "index": 57.0,
+        "norm": 87.3
+      },
+      "arena": {
+        "name": "GPT-6 Astra (Max)",
+        "elo": 1475,
+        "norm": 64.86
+      },
+      "composite": 82.81,
+      "coverage": "full",
+      "rank": 4
+    },
+    {
+      "model": "GPT-6.1 Sol (max)",
+      "slug": "gpt-6.1 sol",
+      "vendor": "OpenAI",
+      "aa": {
+        "name": "GPT-6.1 Sol (max)",
+        "index": 55.0,
+        "norm": 84.13
+      },
+      "arena": {
+        "name": "GPT-6.1 Sol (Max)",
+        "elo": 1483,
+        "norm": 70.27
+      },
+      "composite": 81.36,
+      "coverage": "full",
+      "rank": 5
+    },
+    {
+      "model": "Gemini 4 Hydrogen (xhigh)",
+      "slug": "gemini 4 hydrogen",
+      "vendor": "Google DeepMind",
+      "aa": {
+        "name": "Gemini 4 Hydrogen (xhigh)",
+        "index": 54.0,
+        "norm": 82.54
+      },
+      "arena": {
+        "name": "Gemini 4 Hydrogen (High)",
+        "elo": 1490,
+        "norm": 75.0
+      },
+      "composite": 81.03,
+      "coverage": "full",
+      "rank": 6
+    },
+    {
+      "model": "Claude Sonnet 5.5 (max)",
+      "slug": "claude sonnet 5.5",
+      "vendor": "Anthropic",
+      "aa": {
+        "name": "Claude Sonnet 5.5 (max)",
+        "index": 55.0,
+        "norm": 84.13
+      },
+      "arena": {
+        "name": "Claude Sonnet 5.5 (xHigh)",
+        "elo": 1473,
+        "norm": 63.51
+      },
+      "composite": 80.01,
+      "coverage": "full",
+      "rank": 7
+    },
+    {
+      "model": "Gemini 4 Argon (high)",
+      "slug": "gemini 4 argon",
+      "vendor": "Google DeepMind",
+      "aa": {
+        "name": "Gemini 4 Argon (high)",
+        "index": 50.0,
+        "norm": 76.19
+      },
+      "arena": {
+        "name": "Gemini 4 Argon (High)",
+        "elo": 1520,
+        "norm": 95.27
+      },
+      "composite": 80.01,
+      "coverage": "full",
+      "rank": 8
+    },
+    {
+      "model": "Muse Wonder Full (max)",
+      "slug": "muse wonder",
+      "vendor": "Facebook AI研究实验室",
+      "aa": {
+        "name": "Muse Wonder Full (max)",
+        "index": 50.0,
+        "norm": 76.19
+      },
+      "arena": {
+        "name": "Muse Wonder (Max)",
+        "elo": 1511,
+        "norm": 89.19
+      },
+      "composite": 78.79,
+      "coverage": "full",
+      "rank": 9
+    },
+    {
+      "model": "GPT-6.1 Terra (max)",
+      "slug": "gpt-6.1 terra",
+      "vendor": "OpenAI",
+      "aa": {
+        "name": "GPT-6.1 Terra (max)",
+        "index": 51.0,
+        "norm": 77.78
+      },
+      "arena": {
+        "name": "GPT-6.1 Terra (Max)",
+        "elo": 1474,
+        "norm": 64.19
+      },
+      "composite": 75.06,
+      "coverage": "full",
+      "rank": 10
+    },
+    {
+      "model": "Muse Wonder (max)",
+      "slug": "muse wonder",
+      "vendor": "Facebook AI研究实验室",
+      "aa": {
+        "name": "Muse Wonder (max)",
+        "index": 44.0,
+        "norm": 66.67
+      },
+      "arena": {
+        "name": "Muse Wonder (Max)",
+        "elo": 1511,
+        "norm": 89.19
+      },
+      "composite": 71.17,
+      "coverage": "full",
+      "rank": 11
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "slug": "kimi k3.1 pro",
+      "vendor": "Moonshot AI",
+      "aa": {
+        "name": "Kimi K3.1 Pro",
+        "index": 46.0,
+        "norm": 69.84
+      },
+      "arena": {
+        "name": "Kimi K3.1 Pro (Max)",
+        "elo": 1482,
+        "norm": 69.59
+      },
+      "composite": 69.79,
+      "coverage": "full",
+      "rank": 12
+    },
+    {
+      "model": "Muse Ember (max)",
+      "slug": "muse ember",
+      "vendor": "Facebook AI研究实验室",
+      "aa": {
+        "name": "Muse Ember (max)",
+        "index": 36.0,
+        "norm": 53.97
+      },
+      "arena": null,
+      "composite": 53.97,
+      "coverage": "aa-only",
+      "rank": 13
+    },
+    {
+      "model": "Gemini 3.8 Flash (high)",
+      "slug": "gemini 3.8 flash",
+      "vendor": "Google DeepMind",
+      "aa": {
+        "name": "Gemini 3.8 Flash (high)",
+        "index": 31.0,
+        "norm": 46.03
+      },
+      "arena": {
+        "name": "Gemini 3.8 Flash (High)",
+        "elo": 1497,
+        "norm": 79.73
+      },
+      "composite": 52.77,
+      "coverage": "full",
+      "rank": 14
+    },
+    {
+      "model": "Hy4",
+      "slug": "hy4",
+      "vendor": "腾讯AI实验室",
+      "aa": {
+        "name": "Hy4",
+        "index": 35.0,
+        "norm": 52.38
+      },
+      "arena": null,
+      "composite": 52.38,
+      "coverage": "aa-only",
+      "rank": 15
+    },
+    {
+      "model": "GLM-5.3 (max)",
+      "slug": "glm-5.3",
+      "vendor": "智谱AI",
+      "aa": {
+        "name": "GLM-5.3 (max)",
+        "index": 32.0,
+        "norm": 47.62
+      },
+      "arena": {
+        "name": "GLM-5.3 (Max)",
+        "elo": 1482,
+        "norm": 69.59
+      },
+      "composite": 52.01,
+      "coverage": "full",
+      "rank": 16
+    },
+    {
+      "model": "Qwen3.8-Max-0902",
+      "slug": "qwen3.8-max-0902",
+      "vendor": "阿里巴巴",
+      "aa": {
+        "name": "Qwen3.8-Max-0902",
+        "index": 34.0,
+        "norm": 50.79
+      },
+      "arena": null,
+      "composite": 50.79,
+      "coverage": "aa-only",
+      "rank": 17
+    },
+    {
+      "model": "Grok 4.7 (xhigh)",
+      "slug": "grok 4.7",
+      "vendor": "xAI",
+      "aa": {
+        "name": "Grok 4.7 (xhigh)",
+        "index": 35.0,
+        "norm": 52.38
+      },
+      "arena": {
+        "name": "Grok 4.7 (xHigh)",
+        "elo": 1443,
+        "norm": 43.24
+      },
+      "composite": 50.55,
+      "coverage": "full",
+      "rank": 18
+    },
+    {
+      "model": "小米 MiMo-V2.6-Pro",
+      "slug": "mimo-v2.6-pro",
+      "vendor": "小米",
+      "aa": {
+        "name": "小米 MiMo-V2.6-Pro",
+        "index": 30.0,
+        "norm": 44.44
+      },
+      "arena": {
+        "name": "MiMo-V2.6-Pro",
+        "elo": 1481,
+        "norm": 68.92
+      },
+      "composite": 49.34,
+      "coverage": "full",
+      "rank": 19
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1017 (max)",
+      "slug": "deepseek-v4.1-flash-1017",
+      "vendor": "DeepSeek-AI",
+      "aa": {
+        "name": "DeepSeek-V4.1-Flash-1017 (max)",
+        "index": 33.0,
+        "norm": 49.21
+      },
+      "arena": null,
+      "composite": 49.21,
+      "coverage": "aa-only",
+      "rank": 20
+    }
+  ]
+}
