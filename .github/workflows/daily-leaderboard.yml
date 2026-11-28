@@ -1,0 +1,57 @@
+name: daily-leaderboard
+
+# 每日定时抓取 + 加权聚合，产出 Top 20 榜单并回存仓库
+on:
+  schedule:
+    # 每天 UTC 15:00（北京时间 23:00 / 东京 00:00）跑一次；cron 为 UTC 时区
+    - cron: "0 15 * * *"
+  workflow_dispatch: {} # 支持在 Actions 页面手动触发
+
+permissions:
+  contents: write # 允许把每日快照提交回仓库
+
+concurrency:
+  group: daily-leaderboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch and aggregate leaderboard
+        run: python scripts/fetch_leaderboard.py
+
+      - name: Upload snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: leaderboard-${{ github.run_number }}
+          path: data/
+          retention-days: 30
+
+      - name: Commit daily snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "无数据变更，跳过提交"
+          else
+            git commit -m "chore(leaderboard): daily Top 20 snapshot [skip ci]"
+            git push
+          fi
