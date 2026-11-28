@@ -1,7 +1,8 @@
 # Daily LLM Leaderboard（每日大模型综合榜单）
 
 每天定时（GitHub Actions，一天一次）抓取权威模型评测榜单，按权威性递减加权合成，
-保留前 20 强，输出结构化数据（模型名 + 各源跑分 + 加权总分）并回存仓库。
+保留前 20 强，输出结构化数据（模型名 + 各源跑分 + 加权总分）并回存仓库；同时渲染两代
+Kindle Paperwhite 的黑白屏保图。
 
 ## 目录结构
 
@@ -9,11 +10,16 @@
 .
 ├── .github/workflows/daily-leaderboard.yml   # 定时流水线（cron 一天一次 + 手动触发）
 ├── scripts/fetch_leaderboard.py              # 抓取 / 归一化 / 加权 / 输出脚本
+├── scripts/render_covers.py                  # 渲染 Kindle 黑白屏保图
+├── scripts/kindle_pull_screensaver.sh        # Kindle 端拉取并上屏
 ├── requirements.txt                          # Python 依赖
 └── data/
     ├── leaderboard.json                      # 结构化全量结果（主数据文件）
     ├── leaderboard.md                        # Markdown 表格（可读、可直接粘贴分享）
-    └── leaderboard.csv                       # 表格数据，便于二次导入
+    ├── leaderboard.csv                       # 表格数据，便于二次导入
+    └── kindle/
+        ├── cover-paperwhite-6gen.png         # 758 x 1024，1-bit
+        └── cover-paperwhite-7gen.png         # 1072 x 1448，1-bit
 ```
 
 ## 数据源与权重（按权威性递减）
@@ -95,6 +101,7 @@
 ```bash
 pip install -r requirements.txt
 python scripts/fetch_leaderboard.py
+python scripts/render_covers.py
 ```
 
 产物写入 `data/`；任一源失败不阻断，两源全失败时退出码为 1（CI 会标红）。
@@ -104,6 +111,39 @@ python scripts/fetch_leaderboard.py
 - **定时**：`.github/workflows/daily-leaderboard.yml` 中 `cron: "0 15 * * *"`（UTC，一天一次），
   可在 Actions 页手动 `workflow_dispatch` 触发。
 - **持久存储**：每日快照提交回仓库 `data/`，同时打包为 Actions 制品（保留 30 天）。
+
+## Kindle 屏保（墨水屏友好）
+
+每天随流水线生成纯黑白 1-bit PNG（无灰阶、无抖动，约 8~13 KB），机型对应：
+
+| 机型 | 代 | 分辨率 | 文件 |
+| --- | --- | --- | --- |
+| Kindle Paperwhite 2（2013） | 第 6 代 | 758 × 1024（212 ppi） | `data/kindle/cover-paperwhite-6gen.png` |
+| Kindle Paperwhite 3（2015） | 第 7 代 | 1072 × 1448（300 ppi） | `data/kindle/cover-paperwhite-7gen.png` |
+
+> 两代都是 6 英寸竖屏。若你的机器其实是 PW4（2018，同样 1448×1072）或 PW5（2021，7 英寸），前者可直接用 7 代那张，后者需另加尺寸（改 `scripts/render_covers.py` 的 `VARIANTS`）。
+
+拉取地址（可直接 curl，无需登录）：
+
+```
+https://raw.githubusercontent.com/Kevinlaptop/llm-leaderboard-daily/main/data/kindle/cover-paperwhite-6gen.png
+https://raw.githubusercontent.com/Kevinlaptop/llm-leaderboard-daily/main/data/kindle/cover-paperwhite-7gen.png
+```
+
+机端脚本 `scripts/kindle_pull_screensaver.sh`：
+
+```sh
+sh kindle_pull_screensaver.sh paperwhite-6gen        # 只下载到 /mnt/us/system/leaderboard/
+sh kindle_pull_screensaver.sh paperwhite-7gen --now  # 下载并立即用 eips 刷到屏幕
+```
+
+刷新方式取决于你的越狱环境，下面三种按实际可用性取舍：
+
+1. `eips` 立即上屏：上面的 `--now`，适合手动或开机脚本调用。
+2. cron：busybox 环境如带 cron，可写 `/etc/cron.d/leaderboard` 每小时探测一次（内容不变时重复下载也无害）。
+3. 屏保替换类插件（Screensaver/KUAL 扩展、KOReader）：脚本已把图片同步到它检测到的目录（仅当目录存在时），插件自己按周期刷新即可。
+
+> 注意：屏保替换的具体路径和触发机制因固件与插件而异，脚本只做「下载 + 尽力同步 + 可选上屏」，不会改动系统文件；若插件目录不在上面两个候选路径中，把它加进脚本的 `for d in ...` 列表即可。
 
 ### 关于 coppy.it / textdrop.sh 临时粘贴站
 
