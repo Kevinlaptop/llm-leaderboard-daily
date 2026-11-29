@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""把榜单渲染成 Kindle 墨水屏友好的黑白屏保图。
+"""把榜单渲染成 Kindle 墨水屏友好的锁屏图。
 
 目标机型（6 英寸、竖版）：
   paperwhite-6gen  Kindle Paperwhite 2 (2013)  758 x 1024  212 ppi
   paperwhite-7gen  Kindle Paperwhite 3 (2015) 1072 x 1448  300 ppi
 
-设计约束：
-  - 纯黑白 1-bit（无灰阶、无抖动），墨水屏上边缘最锐利，PNG 体积最小（约 8~13 KB）
+为什么同一个画面要出三份文件
+  Kindle 上的三条显示路径对格式要求完全不同，之前的 1-bit 图只有人手看没问题，
+  设备侧一用就报错：
+
+  cover-<型号>.png        1-bit，体积最小（8~13 KB），适合仓库预览/手动拷贝
+  cover-<型号>-gray8.png  8-bit 灰度；`eips -g` 只吃这个格式，喂 1-bit 会报
+                          "cannot open ... :8bit only" 并返回 1
+  cover-<型号>-rgb.png    RGB；系统锁屏进程 blanket 走 Java 图形栈读图，
+                          替换 /usr/share/blanket/screensaver/bg_ss*.png 时用它最稳
+
+画面本身三份一致：纯黑白阈值化（无灰阶、无抖动），墨水屏上边缘最锐利。
   - 每行一条：排名 + 模型名 + 加权总分
   - 顶部标题/日期，底部来源与仓库地址
   - 字号随画布宽度等比缩放，两代机型观感一致
-
-输出：data/kindle/cover-<型号>.png
 """
 
 from __future__ import annotations
@@ -30,7 +37,7 @@ VARIANTS = {
     "paperwhite-7gen": (1072, 1448),
 }
 
-ROWS = 12  # 屏保上展示的条目数
+ROWS = 12  # 锁屏上展示的条目数
 
 FONT_CANDIDATES = [
     # Linux (GitHub Actions 装 fonts-noto-cjk 后在此)
@@ -67,6 +74,7 @@ def fit_text(draw: ImageDraw.ImageDraw, text: str, font, max_width: int) -> str:
 
 
 def render(width: int, height: int, payload: dict) -> Image.Image:
+    """返回纯黑白的 L 模式画布（已阈值化，未降位到 1-bit）。"""
     scale = width / 758.0  # 以 6 代画布为基准等比缩放
     margin = int(28 * scale)
 
@@ -134,22 +142,40 @@ def render(width: int, height: int, payload: dict) -> Image.Image:
         fill=0,
     )
 
-    # ---- 转 1-bit：阈值化，不抖动 ----
-    img = img.point(lambda p: 0 if p < 165 else 255, mode="L")
-    return img.convert("1", dither=Image.Dither.NONE)
+    # ---- 阈值化：不抖动，保持边缘锐利 ----
+    return img.point(lambda p: 0 if p < 165 else 255, mode="L")
+
+
+def save_variants(name: str, base: Image.Image) -> list[Path]:
+    """同一画面落三份：1-bit / 8-bit 灰度 / RGB。"""
+    targets = [
+        (f"cover-{name}.png", base.convert("1", dither=Image.Dither.NONE)),
+        (f"cover-{name}-gray8.png", base),
+        (f"cover-{name}-rgb.png", base.convert("RGB")),
+    ]
+    written = []
+    for filename, img in targets:
+        path = OUT_DIR / filename
+        img.save(path, format="PNG", optimize=True)
+        written.append(path)
+    return written
 
 
 def main() -> int:
     payload = json.loads((DATA_DIR / "leaderboard.json").read_text(encoding="utf-8"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    total = 0
     for name, (w, h) in VARIANTS.items():
-        img = render(w, h, payload)
-        path = OUT_DIR / f"cover-{name}.png"
-        img.save(path, format="PNG", optimize=True)
-        print(f"{path.name:26s} {w}x{h}  {path.stat().st_size/1024:.1f} KB")
+        base = render(w, h, payload)
+        for path in save_variants(name, base):
+            mode_note = {"1": "1-bit", "L": "8-bit", "RGB": "RGB"}.get(
+                Image.open(path).mode, "?"
+            )
+            print(f"{path.name:34s} {w}x{h}  {mode_note:6s} {path.stat().st_size / 1024:5.1f} KB")
+            total += 1
 
-    print(f"共 {len(VARIANTS)} 张，输出目录 {OUT_DIR}")
+    print(f"共 {total} 个文件（{len(VARIANTS)} 机型 x 3 格式），输出目录 {OUT_DIR}")
     return 0
 
 
