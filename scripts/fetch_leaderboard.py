@@ -80,6 +80,14 @@ def normalize_slug(name: str) -> str:
     return " ".join(tokens).strip()
 
 
+def _clean_name(text: str) -> str:
+    """去掉徽章/副行残留：更多成绩、暂未关联等中文注解及尾随厂商词。"""
+    text = html.unescape(text)
+    for cut in ("更多成绩", "暂未关联"):
+        text = text.split(cut)[0]
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def parse_aa(page: str) -> tuple[List[dict], Optional[str]]:
     soup = BeautifulSoup(page, "html.parser")
     rows: List[dict] = []
@@ -87,7 +95,15 @@ def parse_aa(page: str) -> tuple[List[dict], Optional[str]]:
         td = tr.find_all("td")
         if len(td) < 3:
             continue
-        raw_name = td[1].get_text(" ", strip=True).split("更多成绩")[0].strip()
+        name_cell = td[1]
+        # 模型名在加粗主标题 span 内；单元格其余文字是徽章（更多成绩/暂未关联）和厂商副行，
+        # 不能用整格 get_text 拼，否则中文注解会混进模型名。
+        name_span = name_cell.find("span", class_="truncate font-medium text-slate-900")
+        if name_span is not None:
+            raw_name = name_span.get_text(" ", strip=True)
+        else:
+            raw_name = _clean_name(name_cell.get_text(" ", strip=True))
+        raw_name = _clean_name(raw_name)
         score_text = td[2].get_text(" ", strip=True)
         vendor = td[3].get_text(" ", strip=True) if len(td) > 3 else ""
         m = re.search(r"-?\d+(?:\.\d+)?", score_text)
