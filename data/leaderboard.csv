@@ -1,5 +1,5 @@
 ﻿rank,model,vendor,aa_index,aa_norm,arena_elo,arena_norm,composite,coverage
-1,Claude Fable 5.2 (max),Anthropic,65.0,100.0,,,100.0,aa-only
+1,Claude Fable 5.2 (max),Anthropic,65.0,100.0,1503,83.78,96.76,full
 2,Gemini 4 Neon (xhigh),Google,62.0,95.24,1513,90.54,94.3,full
 3,Gemini 4 Carbon (high),Google DeepMind,60.0,92.06,1527,100.0,93.65,full
 4,Claude Opus 5.5 (max),Anthropic,59.0,90.48,1506,85.81,89.55,full
