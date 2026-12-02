@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T05:29:00+00:00",
+  "generated_at": "2026-12-02T12:51:37+00:00",
   "sources": [
     {
       "id": "aa",
@@ -30,13 +30,9 @@
         "index": 65.0,
         "norm": 100.0
       },
-      "arena": {
-        "name": "Claude Fable 5.2 (Max)",
-        "elo": 1503,
-        "norm": 83.78
-      },
-      "composite": 96.76,
-      "coverage": "full",
+      "arena": null,
+      "composite": 100.0,
+      "coverage": "aa-only",
       "rank": 1
     },
     {
