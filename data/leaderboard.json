@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:59:51+00:00",
+  "generated_at": "2026-12-04T22:18:04+00:00",
   "sources": [
     {
       "id": "aa",
@@ -15,7 +15,7 @@
       "name": "LMArena Chatbot Arena (Elo)",
       "url": "https://nav.jiamingai.cn/llm-rank",
       "weight": 0.2,
-      "snapshot_date": "2026-11-19",
+      "snapshot_date": "2026-11-22",
       "status": "ok",
       "error": null
     }
@@ -30,9 +30,13 @@
         "index": 65.0,
         "norm": 100.0
       },
-      "arena": null,
-      "composite": 100.0,
-      "coverage": "aa-only",
+      "arena": {
+        "name": "Claude Fable 5.2 (Max)",
+        "elo": 1502,
+        "norm": 83.11
+      },
+      "composite": 96.62,
+      "coverage": "full",
       "rank": 1
     },
     {
@@ -46,10 +50,10 @@
       },
       "arena": {
         "name": "Gemini 4 Neon (High)",
-        "elo": 1513,
-        "norm": 90.54
+        "elo": 1512,
+        "norm": 89.86
       },
-      "composite": 94.3,
+      "composite": 94.16,
       "coverage": "full",
       "rank": 2
     },
@@ -82,10 +86,10 @@
       },
       "arena": {
         "name": "Claude Opus 5.5 (High)",
-        "elo": 1506,
-        "norm": 85.81
+        "elo": 1507,
+        "norm": 86.49
       },
-      "composite": 89.55,
+      "composite": 89.68,
       "coverage": "full",
       "rank": 4
     },
@@ -100,10 +104,10 @@
       },
       "arena": {
         "name": "GPT-6.2 Astra (Max)",
-        "elo": 1468,
-        "norm": 60.14
+        "elo": 1467,
+        "norm": 59.46
       },
-      "composite": 88.22,
+      "composite": 88.08,
       "coverage": "full",
       "rank": 5
     },
@@ -118,10 +122,10 @@
       },
       "arena": {
         "name": "GPT-6.2 Sol (Max)",
-        "elo": 1465,
-        "norm": 58.11
+        "elo": 1464,
+        "norm": 57.43
       },
-      "composite": 81.46,
+      "composite": 81.33,
       "coverage": "full",
       "rank": 6
     },
@@ -190,10 +194,10 @@
       },
       "arena": {
         "name": "Muse Wonder (Max)",
-        "elo": 1511,
-        "norm": 89.19
+        "elo": 1512,
+        "norm": 89.86
       },
-      "composite": 78.79,
+      "composite": 78.92,
       "coverage": "full",
       "rank": 10
     },
@@ -226,10 +230,10 @@
       },
       "arena": {
         "name": "Muse Wonder (Max)",
-        "elo": 1511,
-        "norm": 89.19
+        "elo": 1512,
+        "norm": 89.86
       },
-      "composite": 71.17,
+      "composite": 71.31,
       "coverage": "full",
       "rank": 12
     },
@@ -244,10 +248,10 @@
       },
       "arena": {
         "name": "Kimi K3.1 Pro (Max)",
-        "elo": 1482,
-        "norm": 69.59
+        "elo": 1483,
+        "norm": 70.27
       },
-      "composite": 71.06,
+      "composite": 71.2,
       "coverage": "full",
       "rank": 13
     },
@@ -304,10 +308,10 @@
       },
       "arena": {
         "name": "GLM-5.3 (Max)",
-        "elo": 1482,
-        "norm": 69.59
+        "elo": 1481,
+        "norm": 68.92
       },
-      "composite": 52.01,
+      "composite": 51.88,
       "coverage": "full",
       "rank": 17
     },
@@ -322,10 +326,10 @@
       },
       "arena": {
         "name": "Grok 4.7 (xHigh)",
-        "elo": 1443,
-        "norm": 43.24
+        "elo": 1444,
+        "norm": 43.92
       },
-      "composite": 50.55,
+      "composite": 50.69,
       "coverage": "full",
       "rank": 18
     },
