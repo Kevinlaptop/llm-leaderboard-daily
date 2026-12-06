@@ -10,12 +10,12 @@
 9,Claude Sonnet 5.5 (max),Anthropic,55.0,84.13,1473,63.51,80.01,full
 10,Muse Wonder Full (max),Facebook AI研究实验室,50.0,76.19,1512,89.86,78.92,full
 11,GPT-6.1 Terra (max),OpenAI,51.0,77.78,1474,64.19,75.06,full
-12,Muse Wonder (max),Facebook AI研究实验室,44.0,66.67,1512,89.86,71.31,full
-13,Kimi K3.1 Pro,Moonshot AI,47.0,71.43,1483,70.27,71.2,full
-14,Qwen4 Max,Alibaba,43.0,65.08,,,65.08,aa-only
-15,Muse Ember (max),Facebook AI研究实验室,36.0,53.97,,,53.97,aa-only
-16,Hy4,腾讯AI实验室,35.0,52.38,,,52.38,aa-only
-17,GLM-5.3 (max),智谱AI,32.0,47.62,1481,68.92,51.88,full
-18,Grok 4.7 (xhigh),xAI,35.0,52.38,1444,43.92,50.69,full
-19,Claude Haiku 5.5 (max),Anthropic,37.0,55.56,1421,28.38,50.12,full
-20,小米 MiMo-V2.6-Pro,小米,30.0,44.44,1481,68.92,49.34,full
+12,MiniMax-M4,MiniMax,47.0,71.43,,,71.43,aa-only
+13,Muse Wonder (max),Facebook AI研究实验室,44.0,66.67,1512,89.86,71.31,full
+14,Kimi K3.1 Pro,Moonshot AI,47.0,71.43,1483,70.27,71.2,full
+15,Qwen4 Max,Alibaba,43.0,65.08,,,65.08,aa-only
+16,GLM-5.4 (max),Z AI,42.0,63.49,,,63.49,aa-only
+17,Step 5,StepFun,40.0,60.32,1449,47.3,57.72,full
+18,Amazon Ergo,Amazon,38.0,57.14,,,57.14,aa-only
+19,Muse Ember (max),Facebook AI研究实验室,36.0,53.97,,,53.97,aa-only
+20,Hy4,腾讯AI实验室,35.0,52.38,,,52.38,aa-only
