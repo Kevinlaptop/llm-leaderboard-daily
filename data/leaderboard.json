@@ -1,5 +1,12 @@
 {
-  "generated_at": "2026-12-13T05:49:38+00:00",
+  "schema": "https://raw.githubusercontent.com/Kevinlaptop/llm-leaderboard-daily/main/schema/leaderboard.schema.json",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-13T13:29:16+00:00",
+  "ranking_count": 20,
+  "weights": {
+    "aa": 0.8,
+    "arena": 0.2
+  },
   "sources": [
     {
       "id": "aa",
@@ -20,5 +27,365 @@
       "error": null
     }
   ],
-  "ranking": []
+  "ranking": [
+    {
+      "rank": 1,
+      "model": "GPT-6.3 Astra (max)",
+      "model_id": "gpt-6.3-astra",
+      "vendor": "OpenAI",
+      "score": 98.41,
+      "composite": 98.41,
+      "coverage": "aa-only",
+      "aa": {
+        "index": 64.0,
+        "norm": 98.41
+      },
+      "arena": null,
+      "release_date": "2026-12-11",
+      "open_weights": null
+    },
+    {
+      "rank": 2,
+      "model": "Claude Fable 5.2 (max)",
+      "model_id": "claude-fable-5.2",
+      "vendor": "Anthropic",
+      "score": 96.62,
+      "composite": 96.62,
+      "coverage": "full",
+      "aa": {
+        "index": 65.0,
+        "norm": 100.0
+      },
+      "arena": {
+        "elo": 1502,
+        "norm": 83.11
+      },
+      "release_date": "2026-11-09",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 3,
+      "model": "Gemini 4 Neon (xhigh)",
+      "model_id": "gemini-4-neon",
+      "vendor": "Google DeepMind",
+      "score": 94.16,
+      "composite": 94.16,
+      "coverage": "full",
+      "aa": {
+        "index": 62.0,
+        "norm": 95.24
+      },
+      "arena": {
+        "elo": 1512,
+        "norm": 89.86
+      },
+      "release_date": "2026-11-18",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 4,
+      "model": "Gemini 4 Carbon (high)",
+      "model_id": "gemini-4-carbon",
+      "vendor": "Google DeepMind",
+      "score": 93.65,
+      "composite": 93.65,
+      "coverage": "full",
+      "aa": {
+        "index": 60.0,
+        "norm": 92.06
+      },
+      "arena": {
+        "elo": 1527,
+        "norm": 100.0
+      },
+      "release_date": "2026-10-28",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 5,
+      "model": "Claude Opus 5.5 (max)",
+      "model_id": "claude-opus-5.5",
+      "vendor": "Anthropic",
+      "score": 89.68,
+      "composite": 89.68,
+      "coverage": "full",
+      "aa": {
+        "index": 59.0,
+        "norm": 90.48
+      },
+      "arena": {
+        "elo": 1507,
+        "norm": 86.49
+      },
+      "release_date": "2026-09-22",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 6,
+      "model": "GPT-6.2 Sol (max)",
+      "model_id": "gpt-6.2-sol",
+      "vendor": "OpenAI",
+      "score": 81.33,
+      "composite": 81.33,
+      "coverage": "full",
+      "aa": {
+        "index": 57.0,
+        "norm": 87.3
+      },
+      "arena": {
+        "elo": 1464,
+        "norm": 57.43
+      },
+      "release_date": "2026-11-17",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 7,
+      "model": "Gemini 4 Argon (high)",
+      "model_id": "gemini-4-argon",
+      "vendor": "Google DeepMind",
+      "score": 81.28,
+      "composite": 81.28,
+      "coverage": "full",
+      "aa": {
+        "index": 51.0,
+        "norm": 77.78
+      },
+      "arena": {
+        "elo": 1520,
+        "norm": 95.27
+      },
+      "release_date": "2026-10-13",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 8,
+      "model": "Gemini 4 Hydrogen (xhigh)",
+      "model_id": "gemini-4-hydrogen",
+      "vendor": "Google DeepMind",
+      "score": 81.03,
+      "composite": 81.03,
+      "coverage": "full",
+      "aa": {
+        "index": 54.0,
+        "norm": 82.54
+      },
+      "arena": {
+        "elo": 1490,
+        "norm": 75.0
+      },
+      "release_date": "2026-11-12",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 9,
+      "model": "Claude Sonnet 5.5 (max)",
+      "model_id": "claude-sonnet-5.5",
+      "vendor": "Anthropic",
+      "score": 80.01,
+      "composite": 80.01,
+      "coverage": "full",
+      "aa": {
+        "index": 55.0,
+        "norm": 84.13
+      },
+      "arena": {
+        "elo": 1473,
+        "norm": 63.51
+      },
+      "release_date": "2026-09-28",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 10,
+      "model": "Muse Wonder Full (max)",
+      "model_id": "muse-wonder",
+      "vendor": "Meta",
+      "score": 78.92,
+      "composite": 78.92,
+      "coverage": "full",
+      "aa": {
+        "index": 50.0,
+        "norm": 76.19
+      },
+      "arena": {
+        "elo": 1512,
+        "norm": 89.86
+      },
+      "release_date": "2026-10-12",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 11,
+      "model": "GPT-6.1 Terra (max)",
+      "model_id": "gpt-6.1-terra",
+      "vendor": "OpenAI",
+      "score": 75.06,
+      "composite": 75.06,
+      "coverage": "full",
+      "aa": {
+        "index": 51.0,
+        "norm": 77.78
+      },
+      "arena": {
+        "elo": 1474,
+        "norm": 64.19
+      },
+      "release_date": "2026-10-26",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 12,
+      "model": "MiniMax M4 (max)",
+      "model_id": "minimax-m4",
+      "vendor": "MiniMaxAI",
+      "score": 71.43,
+      "composite": 71.43,
+      "coverage": "aa-only",
+      "aa": {
+        "index": 47.0,
+        "norm": 71.43
+      },
+      "arena": null,
+      "release_date": "2026-12-03",
+      "open_weights": "开源"
+    },
+    {
+      "rank": 13,
+      "model": "Muse Wonder (max)",
+      "model_id": "muse-wonder",
+      "vendor": "Meta",
+      "score": 71.31,
+      "composite": 71.31,
+      "coverage": "full",
+      "aa": {
+        "index": 44.0,
+        "norm": 66.67
+      },
+      "arena": {
+        "elo": 1512,
+        "norm": 89.86
+      },
+      "release_date": "2026-10-12",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 14,
+      "model": "Kimi K3.1 Pro",
+      "model_id": "kimi-k3.1-pro",
+      "vendor": "Moonshot AI",
+      "score": 71.2,
+      "composite": 71.2,
+      "coverage": "full",
+      "aa": {
+        "index": 47.0,
+        "norm": 71.43
+      },
+      "arena": {
+        "elo": 1483,
+        "norm": 70.27
+      },
+      "release_date": "2026-10-24",
+      "open_weights": "开源"
+    },
+    {
+      "rank": 15,
+      "model": "Qwen4-Max (max)",
+      "model_id": "qwen4-max",
+      "vendor": "阿里巴巴",
+      "score": 65.08,
+      "composite": 65.08,
+      "coverage": "aa-only",
+      "aa": {
+        "index": 43.0,
+        "norm": 65.08
+      },
+      "arena": null,
+      "release_date": "2026-11-16",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 16,
+      "model": "GLM-5.4 (max)",
+      "model_id": "glm-5.4",
+      "vendor": "智谱AI",
+      "score": 63.49,
+      "composite": 63.49,
+      "coverage": "aa-only",
+      "aa": {
+        "index": 42.0,
+        "norm": 63.49
+      },
+      "arena": null,
+      "release_date": "2026-11-23",
+      "open_weights": "开源"
+    },
+    {
+      "rank": 17,
+      "model": "Muse Ember 1.1 (max)",
+      "model_id": "muse-ember-1.1",
+      "vendor": "Meta",
+      "score": 61.9,
+      "composite": 61.9,
+      "coverage": "aa-only",
+      "aa": {
+        "index": 41.0,
+        "norm": 61.9
+      },
+      "arena": null,
+      "release_date": "2026-12-08",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 18,
+      "model": "Step 5",
+      "model_id": "step-5",
+      "vendor": "StepFunAI",
+      "score": 57.72,
+      "composite": 57.72,
+      "coverage": "full",
+      "aa": {
+        "index": 40.0,
+        "norm": 60.32
+      },
+      "arena": {
+        "elo": 1449,
+        "norm": 47.3
+      },
+      "release_date": "2026-12-01",
+      "open_weights": "开源"
+    },
+    {
+      "rank": 19,
+      "model": "Amazon Ergo",
+      "model_id": "amazon-ergo",
+      "vendor": "亚马逊",
+      "score": 57.14,
+      "composite": 57.14,
+      "coverage": "aa-only",
+      "aa": {
+        "index": 38.0,
+        "norm": 57.14
+      },
+      "arena": null,
+      "release_date": "2026-12-01",
+      "open_weights": "开源"
+    },
+    {
+      "rank": 20,
+      "model": "Hy4",
+      "model_id": "hy4",
+      "vendor": "腾讯AI实验室",
+      "score": 52.38,
+      "composite": 52.38,
+      "coverage": "aa-only",
+      "aa": {
+        "index": 35.0,
+        "norm": 52.38
+      },
+      "arena": null,
+      "release_date": "2026-11-04",
+      "open_weights": "开源"
+    }
+  ]
 }

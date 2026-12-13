@@ -1,1 +1,21 @@
-﻿rank,model,vendor,aa_index,aa_norm,arena_elo,arena_norm,composite,coverage
+﻿rank,model,model_id,vendor,score,aa_index,aa_norm,arena_elo,arena_norm,coverage
+1,GPT-6.3 Astra (max),gpt-6.3-astra,OpenAI,98.41,64.0,98.41,,,aa-only
+2,Claude Fable 5.2 (max),claude-fable-5.2,Anthropic,96.62,65.0,100.0,1502,83.11,full
+3,Gemini 4 Neon (xhigh),gemini-4-neon,Google DeepMind,94.16,62.0,95.24,1512,89.86,full
+4,Gemini 4 Carbon (high),gemini-4-carbon,Google DeepMind,93.65,60.0,92.06,1527,100.0,full
+5,Claude Opus 5.5 (max),claude-opus-5.5,Anthropic,89.68,59.0,90.48,1507,86.49,full
+6,GPT-6.2 Sol (max),gpt-6.2-sol,OpenAI,81.33,57.0,87.3,1464,57.43,full
+7,Gemini 4 Argon (high),gemini-4-argon,Google DeepMind,81.28,51.0,77.78,1520,95.27,full
+8,Gemini 4 Hydrogen (xhigh),gemini-4-hydrogen,Google DeepMind,81.03,54.0,82.54,1490,75.0,full
+9,Claude Sonnet 5.5 (max),claude-sonnet-5.5,Anthropic,80.01,55.0,84.13,1473,63.51,full
+10,Muse Wonder Full (max),muse-wonder,Meta,78.92,50.0,76.19,1512,89.86,full
+11,GPT-6.1 Terra (max),gpt-6.1-terra,OpenAI,75.06,51.0,77.78,1474,64.19,full
+12,MiniMax M4 (max),minimax-m4,MiniMaxAI,71.43,47.0,71.43,,,aa-only
+13,Muse Wonder (max),muse-wonder,Meta,71.31,44.0,66.67,1512,89.86,full
+14,Kimi K3.1 Pro,kimi-k3.1-pro,Moonshot AI,71.2,47.0,71.43,1483,70.27,full
+15,Qwen4-Max (max),qwen4-max,阿里巴巴,65.08,43.0,65.08,,,aa-only
+16,GLM-5.4 (max),glm-5.4,智谱AI,63.49,42.0,63.49,,,aa-only
+17,Muse Ember 1.1 (max),muse-ember-1.1,Meta,61.9,41.0,61.9,,,aa-only
+18,Step 5,step-5,StepFunAI,57.72,40.0,60.32,1449,47.3,full
+19,Amazon Ergo,amazon-ergo,亚马逊,57.14,38.0,57.14,,,aa-only
+20,Hy4,hy4,腾讯AI实验室,52.38,35.0,52.38,,,aa-only
