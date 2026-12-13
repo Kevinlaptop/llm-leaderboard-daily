@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Kevinlaptop/llm-leaderboard-daily/main/schema/leaderboard.schema.json",
+  "title": "LLM Leaderboard Daily",
+  "description": "每日大模型综合榜。AA 智能指数 80% + LMArena Elo 20%，各源在当期快照内归一化后加权。",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "ranking_count", "weights", "sources", "ranking"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "description": "本文件的 JSON Schema 地址"
+    },
+    "schema_version": {
+      "type": "string",
+      "description": "数据结构版本，字段有不兼容变更时递增；当前 1.0",
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "生成时间，ISO 8601，UTC"
+    },
+    "ranking_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "ranking 数组长度"
+    },
+    "weights": {
+      "type": "object",
+      "description": "各源权重，和为 1",
+      "required": ["aa", "arena"],
+      "properties": {
+        "aa": { "type": "number", "minimum": 0, "maximum": 1 },
+        "arena": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "数据源状态。status=ok 表示解析成功；empty/failed 时榜单可能降级。",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "url", "weight", "status"],
+        "properties": {
+          "id": { "type": "string", "enum": ["aa", "arena"] },
+          "name": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "weight": { "type": "number" },
+          "snapshot_date": {
+            "type": ["string", "null"],
+            "description": "源站数据快照日期 YYYY-MM-DD，用于判断数据新鲜度"
+          },
+          "status": { "type": "string", "enum": ["ok", "empty", "failed"] },
+          "error": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "ranking": {
+      "type": "array",
+      "description": "按 score 降序的 Top N（默认 20）",
+      "items": {
+        "type": "object",
+        "required": ["rank", "model", "model_id", "vendor", "score", "coverage", "aa", "arena"],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1, "description": "名次，从 1 开始" },
+          "model": {
+            "type": "string",
+            "description": "模型显示名，含推理档位，如 \"Gemini 4 Neon (xhigh)\""
+          },
+          "model_id": {
+            "type": "string",
+            "description": "稳定机读 id，小写连字符，去掉档位，如 \"gemini-4-neon\"；跨库 join 用这个"
+          },
+          "vendor": { "type": "string", "description": "厂商" },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "加权总分 0~100，榜单排序依据"
+          },
+          "composite": {
+            "type": "number",
+            "description": "旧字段，恒等于 score，保留仅为兼容"
+          },
+          "coverage": {
+            "type": "string",
+            "enum": ["full", "aa-only"],
+            "description": "full=两个源都有分；aa-only=仅 AA，此时 score 等于 aa.norm"
+          },
+          "aa": {
+            "type": "object",
+            "required": ["index", "norm"],
+            "properties": {
+              "index": { "type": "number", "description": "AA 智能指数原始分" },
+              "norm": { "type": "number", "description": "在当期 AA 榜内 min-max 归一到 0~100" }
+            }
+          },
+          "arena": {
+            "type": ["object", "null"],
+            "description": "缺 Arena 数据时为 null",
+            "required": ["elo", "norm"],
+            "properties": {
+              "elo": { "type": "integer", "description": "LMArena Elo 原始分" },
+              "norm": { "type": "number", "description": "在当期 Arena 榜内 min-max 归一到 0~100" }
+            }
+          },
+          "release_date": {
+            "type": ["string", "null"],
+            "description": "模型发布日期 YYYY-MM-DD，源站没给则为 null"
+          },
+          "open_weights": {
+            "type": ["string", "null"],
+            "description": "开源状态原文（如 \"闭源\"），源站没给则为 null"
+          }
+        }
+      }
+    }
+  }
+}

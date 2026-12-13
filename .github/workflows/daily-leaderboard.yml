@@ -6,6 +6,13 @@ on:
     # 每天 UTC 15:00（北京时间 23:00 / 东京 00:00）跑一次；cron 为 UTC 时区
     - cron: "0 15 * * *"
   workflow_dispatch: {} # 支持在 Actions 页面手动触发
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "schema/**"
+      - "requirements.txt"
+      - ".github/workflows/daily-leaderboard.yml"
 
 permissions:
   contents: write # 允许把每日快照提交回仓库
