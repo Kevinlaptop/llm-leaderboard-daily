@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-12T07:23:14+00:00",
+  "generated_at": "2026-12-13T05:49:38+00:00",
   "sources": [
     {
       "id": "aa",
       "name": "Artificial Analysis Intelligence Index v5.0",
       "url": "https://www.datalearner.com/leaderboards/external/aa-quality-index",
       "weight": 0.8,
-      "snapshot_date": "2026-12-09",
+      "snapshot_date": "2026-12-12",
       "status": "ok",
       "error": null
     },
