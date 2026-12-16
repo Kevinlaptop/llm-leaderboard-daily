@@ -1,6 +1,6 @@
 # 每日大模型综合榜单（Top 20）
 
-- 生成时间：2026-12-16T07:17:01+00:00
+- 生成时间：2026-12-16T22:29:11+00:00
 - 权重：AA Intelligence Index 80% / LMArena Elo 20%
 
 | 排名 | 模型 | 厂商 | AA 指数 | Arena Elo | 加权分 | 覆盖 |
@@ -22,6 +22,6 @@
 | 15 | Qwen4-Max (max) | 阿里巴巴 | 43.0 | — | 65.08 | aa-only |
 | 16 | GLM-5.4 (max) | 智谱AI | 42.0 | — | 63.49 | aa-only |
 | 17 | Muse Ember 1.1 (max) | Meta | 41.0 | — | 61.9 | aa-only |
-| 18 | Amazon Ergo | 亚马逊 | 38.0 | — | 57.14 | aa-only |
-| 19 | Step 5 | StepFunAI | 40.0 | 1448 | 56.16 | full |
-| 20 | Hy4 | 腾讯AI实验室 | 35.0 | — | 52.38 | aa-only |
+| 18 | DeepSeek-V4.1-Flash-1214 (max) | DeepSeek-AI | 41.0 | — | 61.9 | aa-only |
+| 19 | Amazon Ergo | 亚马逊 | 38.0 | — | 57.14 | aa-only |
+| 20 | Step 5 | StepFunAI | 40.0 | 1448 | 56.16 | full |
