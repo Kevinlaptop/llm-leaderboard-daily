@@ -1,6 +1,6 @@
 # 每日大模型综合榜单（Top 20）
 
-- 生成时间：2026-12-18T19:28:08+00:00
+- 生成时间：2026-12-19T18:59:26+00:00
 - 权重：AA Intelligence Index 80% / LMArena Elo 20%
 
 | 排名 | 模型 | 厂商 | AA 指数 | Arena Elo | 加权分 | 覆盖 |
@@ -9,7 +9,7 @@
 | 2 | Claude Fable 5.2 (max) | Anthropic | 65.0 | 1507 | 94.97 | full |
 | 3 | Gemini 4 Neon (xhigh) | Google DeepMind | 62.0 | 1511 | 91.64 | full |
 | 4 | Gemini 4 Carbon (high) | Google DeepMind | 60.0 | 1528 | 91.13 | full |
-| 5 | Claude Opus 5.5 (max) | Anthropic | 59.0 | — | 90.48 | aa-only |
+| 5 | Claude Opus 5.5 (max) | Anthropic | 59.0 | 1504 | 86.99 | full |
 | 6 | GPT-6.2 Sol (max) | OpenAI | 57.0 | 1466 | 79.9 | full |
 | 7 | Gemini 4 Hydrogen (xhigh) | Google DeepMind | 54.0 | 1495 | 79.56 | full |
 | 8 | Gemini 4 Argon (high) | Google DeepMind | 51.0 | 1523 | 79.11 | full |

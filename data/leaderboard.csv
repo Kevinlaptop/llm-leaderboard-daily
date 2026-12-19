@@ -3,7 +3,7 @@
 2,Claude Fable 5.2 (max),claude-fable-5.2,Anthropic,94.97,65.0,100.0,1507,74.85,full
 3,Gemini 4 Neon (xhigh),gemini-4-neon,Google DeepMind,91.64,62.0,95.24,1511,77.25,full
 4,Gemini 4 Carbon (high),gemini-4-carbon,Google DeepMind,91.13,60.0,92.06,1528,87.43,full
-5,Claude Opus 5.5 (max),claude-opus-5.5,Anthropic,90.48,59.0,90.48,,,aa-only
+5,Claude Opus 5.5 (max),claude-opus-5.5,Anthropic,86.99,59.0,90.48,1504,73.05,full
 6,GPT-6.2 Sol (max),gpt-6.2-sol,OpenAI,79.9,57.0,87.3,1466,50.3,full
 7,Gemini 4 Hydrogen (xhigh),gemini-4-hydrogen,Google DeepMind,79.56,54.0,82.54,1495,67.66,full
 8,Gemini 4 Argon (high),gemini-4-argon,Google DeepMind,79.11,51.0,77.78,1523,84.43,full
