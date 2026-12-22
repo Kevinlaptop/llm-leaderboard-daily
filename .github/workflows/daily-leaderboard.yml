@@ -41,32 +41,52 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Syntax check and unit tests
+        run: |
+          python -m compileall -q scripts
+          python -m unittest discover -s scripts -p 'test_*.py' -v
+
       - name: Install CJK font (屏保中文标题需要)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
 
       - name: Fetch and aggregate leaderboard
+        id: fetch
         run: python scripts/fetch_leaderboard.py
 
       - name: Render Kindle covers
         run: python scripts/render_covers.py
 
-      - name: Upload snapshot artifact
+      - name: Upload snapshot and diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: leaderboard-${{ github.run_number }}
-          path: data/
-          retention-days: 30
+          path: |
+            data/
+            diagnostics/
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Commit daily snapshot
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
           if git diff --cached --quiet; then
             echo "无数据变更，跳过提交"
-          else
-            git commit -m "chore(leaderboard): daily Top 20 snapshot [skip ci]"
-            git push
+            exit 0
           fi
+
+          git commit -m "chore(leaderboard): daily Top 20 snapshot [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push; then
+              exit 0
+            fi
+            echo "推送失败，${attempt}/3 次重试..."
+            sleep $((attempt * 5))
+          done
+          exit 1
