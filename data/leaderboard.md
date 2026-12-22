@@ -1,6 +1,6 @@
 # 每日大模型综合榜单（Top 20）
 
-- 生成时间：2026-12-21T22:21:51+00:00
+- 生成时间：2026-12-22T12:23:53+00:00
 - 权重：AA Intelligence Index 80% / LMArena Elo 20%
 
 | 排名 | 模型 | 厂商 | AA 指数 | Arena Elo | 加权分 | 覆盖 |
@@ -23,5 +23,5 @@
 | 16 | DeepSeek-V4.1-Flash-1214 (max) | DeepSeek-AI | 38.0 | — | 59.32 | aa-only |
 | 17 | GLM-5.4 (max) | 智谱AI | 37.0 | — | 57.63 | aa-only |
 | 18 | Muse Ember 1.1 (max) | Meta | 37.0 | — | 57.63 | aa-only |
-| 19 | Mistral 5 Flash max 找相近国产模型 (max) | Mistral | 37.0 | — | 57.63 | aa-only |
+| 19 | Mistral 5 Flash Preview (max) | Mistral AI | 37.0 | — | 57.63 | aa-only |
 | 20 | Amazon Ergo | 亚马逊 | 35.0 | — | 54.24 | aa-only |
