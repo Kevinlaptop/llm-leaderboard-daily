@@ -1,7 +1,7 @@
 {
   "schema": "https://raw.githubusercontent.com/Kevinlaptop/llm-leaderboard-daily/main/schema/leaderboard.schema.json",
   "schema_version": "1.0",
-  "generated_at": "2026-12-23T20:25:56+00:00",
+  "generated_at": "2026-12-24T20:27:18+00:00",
   "ranking_count": 20,
   "weights": {
     "aa": 0.8,
