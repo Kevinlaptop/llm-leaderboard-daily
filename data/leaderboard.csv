@@ -6,16 +6,16 @@
 5,Claude Sonnet 5.6 (max),claude-sonnet-5.6,Anthropic,85.18,59.0,90.32,1493,64.63,full
 6,Gemini 4 Carbon (high),gemini-4-carbon,Google DeepMind,84.66,55.0,83.87,1531,87.8,full
 7,Gemini Helium (xhigh),gemini-helium,Google DeepMind,80.39,55.0,83.87,1496,66.46,full
-8,GPT-6.2 Sol (max),gpt-6.2-sol,OpenAI,75.32,54.0,82.26,1465,47.56,full
-9,Gemini 4 Hydrogen (xhigh),gemini-4-hydrogen,Google DeepMind,74.18,50.0,75.81,1498,67.68,full
+8,Gemini 4 Hydrogen (xhigh),gemini-4-hydrogen,Google DeepMind,75.47,51.0,77.42,1498,67.68,full
+9,GPT-6.2 Sol (max),gpt-6.2-sol,OpenAI,75.32,54.0,82.26,1465,47.56,full
 10,Muse Wonder Full (max),muse-wonder,Meta,70.97,46.0,69.35,1514,77.44,full
 11,GPT-6.1 Terra (max),gpt-6.1-terra,OpenAI,67.39,47.0,70.97,1474,53.05,full
 12,MiniMax M4 (max),minimax-m4,MiniMaxAI,64.52,43.0,64.52,,,aa-only
 13,Muse Wonder (max),muse-wonder,Meta,63.23,40.0,59.68,1514,77.44,full
 14,Kimi K3.1 Pro (max),kimi-k3.1-pro,Moonshot AI,63.08,43.0,64.52,1481,57.32,full
-15,Kimi K3.2 Flash (max),kimi-k3.2-flash,Moonshot AI,60.52,43.0,64.52,1460,44.51,full
-16,Qwen4-Max (max),qwen4-max,阿里巴巴,58.06,39.0,58.06,,,aa-only
-17,DeepSeek-V4.1-Flash-1214 (max),deepseek-v4.1-flash-1214,DeepSeek-AI,56.45,38.0,56.45,,,aa-only
-18,S SubQ Savant 1.5 找相近国产模型,s-subq-savant-1.5,Subquadratic,54.84,37.0,54.84,,,aa-only
-19,GLM-5.4 (max),glm-5.4,智谱AI,54.84,37.0,54.84,,,aa-only
+15,Kimi K3.2 Flash (max),kimi-k3.2-flash,Moonshot AI,61.81,44.0,66.13,1460,44.51,full
+16,Ling 3.3 Flash,ling-3.3-flash,蚂蚁集团,61.29,41.0,61.29,,,aa-only
+17,DeepSeek-V4.1-Flash-1214 (max),deepseek-v4.1-flash-1214,DeepSeek-AI,59.68,40.0,59.68,,,aa-only
+18,Qwen4-Max (max),qwen4-max,阿里巴巴,58.06,39.0,58.06,,,aa-only
+19,S SubQ Savant 1.5 找相近国产模型,s-subq-savant-1.5,Subquadratic,56.45,38.0,56.45,,,aa-only
 20,Muse Ember 1.1 (max),muse-ember-1.1,Meta,54.84,37.0,54.84,,,aa-only
