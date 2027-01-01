@@ -1,7 +1,7 @@
 {
   "schema": "https://raw.githubusercontent.com/Kevinlaptop/llm-leaderboard-daily/main/schema/leaderboard.schema.json",
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T21:11:15+00:00",
+  "generated_at": "2027-01-01T21:34:00+00:00",
   "ranking_count": 20,
   "weights": {
     "aa": 0.8,
@@ -13,7 +13,7 @@
       "name": "Artificial Analysis Intelligence Index v5.0",
       "url": "https://www.datalearner.com/leaderboards/external/aa-quality-index",
       "weight": 0.8,
-      "snapshot_date": "2026-12-31",
+      "snapshot_date": "2027-01-01",
       "status": "ok",
       "error": null
     },
@@ -84,6 +84,22 @@
     },
     {
       "rank": 4,
+      "model": "Grok 5 Beta (high)",
+      "model_id": "grok-5-beta",
+      "vendor": "xAI",
+      "score": 91.94,
+      "composite": 91.94,
+      "coverage": "aa-only",
+      "aa": {
+        "index": 60.0,
+        "norm": 91.94
+      },
+      "arena": null,
+      "release_date": "2026-12-30",
+      "open_weights": "闭源"
+    },
+    {
+      "rank": 5,
       "model": "Gemini 4 Neon (xhigh)",
       "model_id": "gemini-4-neon",
       "vendor": "Google DeepMind",
@@ -102,7 +118,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "Claude Sonnet 5.6 (max)",
       "model_id": "claude-sonnet-5.6",
       "vendor": "Anthropic",
@@ -121,7 +137,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "Gemini 4 Carbon (high)",
       "model_id": "gemini-4-carbon",
       "vendor": "Google DeepMind",
@@ -140,7 +156,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "Gemini Helium (xhigh)",
       "model_id": "gemini-helium",
       "vendor": "Google DeepMind",
@@ -159,7 +175,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "Gemini 4 Hydrogen (xhigh)",
       "model_id": "gemini-4-hydrogen",
       "vendor": "Google DeepMind",
@@ -178,7 +194,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "GPT-6.2 Sol (max)",
       "model_id": "gpt-6.2-sol",
       "vendor": "OpenAI",
@@ -197,7 +213,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 10,
+      "rank": 11,
       "model": "Muse Wonder Full (max)",
       "model_id": "muse-wonder",
       "vendor": "Meta",
@@ -216,7 +232,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 11,
+      "rank": 12,
       "model": "GPT-6.1 Terra (max)",
       "model_id": "gpt-6.1-terra",
       "vendor": "OpenAI",
@@ -235,7 +251,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 12,
+      "rank": 13,
       "model": "MiniMax M4 (max)",
       "model_id": "minimax-m4",
       "vendor": "MiniMaxAI",
@@ -251,7 +267,7 @@
       "open_weights": "开源"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "model": "Muse Wonder (max)",
       "model_id": "muse-wonder",
       "vendor": "Meta",
@@ -270,7 +286,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "model": "Kimi K3.1 Pro (max)",
       "model_id": "kimi-k3.1-pro",
       "vendor": "Moonshot AI",
@@ -289,7 +305,7 @@
       "open_weights": "开源"
     },
     {
-      "rank": 15,
+      "rank": 16,
       "model": "Kimi K3.2 Flash (max)",
       "model_id": "kimi-k3.2-flash",
       "vendor": "Moonshot AI",
@@ -308,7 +324,7 @@
       "open_weights": "开源"
     },
     {
-      "rank": 16,
+      "rank": 17,
       "model": "Ling 3.3 Flash",
       "model_id": "ling-3.3-flash",
       "vendor": "蚂蚁集团",
@@ -324,7 +340,7 @@
       "open_weights": "开源"
     },
     {
-      "rank": 17,
+      "rank": 18,
       "model": "DeepSeek-V4.1-Flash-1214 (max)",
       "model_id": "deepseek-v4.1-flash-1214",
       "vendor": "DeepSeek-AI",
@@ -340,7 +356,7 @@
       "open_weights": "开源"
     },
     {
-      "rank": 18,
+      "rank": 19,
       "model": "Qwen4-Max (max)",
       "model_id": "qwen4-max",
       "vendor": "阿里巴巴",
@@ -356,7 +372,7 @@
       "open_weights": "闭源"
     },
     {
-      "rank": 19,
+      "rank": 20,
       "model": "S SubQ Savant 1.5 找相近国产模型",
       "model_id": "s-subq-savant-1.5",
       "vendor": "Subquadratic",
@@ -370,22 +386,6 @@
       "arena": null,
       "release_date": null,
       "open_weights": null
-    },
-    {
-      "rank": 20,
-      "model": "Muse Ember 1.1 (max)",
-      "model_id": "muse-ember-1.1",
-      "vendor": "Meta",
-      "score": 54.84,
-      "composite": 54.84,
-      "coverage": "aa-only",
-      "aa": {
-        "index": 37.0,
-        "norm": 54.84
-      },
-      "arena": null,
-      "release_date": "2026-12-08",
-      "open_weights": "闭源"
     }
   ]
 }
